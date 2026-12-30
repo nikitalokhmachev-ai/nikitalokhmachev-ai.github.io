@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A coordination platform where every value traces to its source email | Nikita Lokhmachev</title>
+  <meta name="description" content="How I led a forward-deployed build that replaced nine coordinators' spreadsheets with one shared board, and measured its LLM suggestions against the coordinators' own actions.">
+  <meta name="author" content="Nikita Lokhmachev">
+  <link rel="canonical" href="https://nikitalokhmachev-ai.github.io/case-studies/apparel-coordination-platform.html">
+  <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nikita Lokhmachev">
+  <meta property="og:title" content="A coordination platform where every value traces to its source email">
+  <meta property="og:description" content="How I led a forward-deployed build that replaced nine coordinators' spreadsheets with one shared board, and measured its LLM suggestions against the coordinators' own actions.">
+  <meta property="og:url" content="https://nikitalokhmachev-ai.github.io/case-studies/apparel-coordination-platform.html">
+  <meta property="og:image" content="https://nikitalokhmachev-ai.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"A coordination platform where every value traces to its source email","description":"How I led a forward-deployed build that replaced nine coordinators' spreadsheets with one shared board, and measured its LLM suggestions against the coordinators' own actions.","dateModified":"2026-12-30","author":{"@type":"Person","name":"Nikita Lokhmachev","url":"https://nikitalokhmachev-ai.github.io/"},"mainEntityOfPage":"https://nikitalokhmachev-ai.github.io/case-studies/apparel-coordination-platform.html"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="site-name" href="../">Nikita Lokhmachev</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../#work">Work</a>
+        <a href="../#open-source">Open source</a>
+        <a class="wide" href="../#earlier">Earlier</a>
+        <a class="wide" href="../#talks">Talks</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <header class="article-head">
+        <a class="back" href="../#work">Back to selected work</a>
+        <h1>A coordination platform where every value traces to its source email</h1>
+        <p class="lede">An apparel sourcing business ran its production tracking in spreadsheets fed by factory email. I led the build of the board that replaced them, and of the evaluation that scores it against what the coordinators themselves record.</p>
+      </header>
+      <div class="article">
+        <aside aria-label="Project facts">
+          <dl class="sheet">
+            <div><dt>Role</dt><dd>Lead and forward-deployed engineer, leading two senior engineers</dd></div>
+            <div><dt>Client</dt><dd>An apparel sourcing business. Name withheld.</dd></div>
+            <div><dt>When</dt><dd>2026, at Greyhaven</dd></div>
+            <div><dt>Status</dt><dd>Live with the client&rsquo;s coordinators, managers and CEO</dd></div>
+            <div><dt>Stack</dt><dd>Python, LLM extraction and drafting, event sourcing with a deterministic fold, Postgres, React and TypeScript</dd></div>
+          </dl>
+        </aside>
+        <article class="body">
+
+<h2>The problem</h2>
+<p>Nine production coordinators each track 80 to 200 styles through samples, approvals and shipping at overseas factories. They did it by hand in Excel, working from hundreds of factory emails a day. When a delivery date slips and nobody sees it, the retailer charges the business for it.</p>
+<p>The client wanted one shared view of production that stayed current without anyone retyping email into a spreadsheet.</p>
+
+<h2>What I did before writing code</h2>
+<p>I mapped the workflow with the coordinators and turned it into gates. Each gate is a decision point with its own rule for on track, at risk and late. The specialist roles (trims, compliance and testing) got their own maps, because what blocks them and what they do next is different from a production coordinator&rsquo;s day.</p>
+<p>Two decisions came out of that mapping. A person approves every value the system proposes, and every value on the board opens the exact email and attachment it came from. The client read human approval as a feature.</p>
+
+<h2>Manual first, then one AI feature at a time</h2>
+<p>The first release had no AI in it. It was a clean replacement for the Excel tracker that coordinators could adopt on day one, and it recorded every interaction. I then added AI features one at a time, each released once there was usage data behind it: email drafting, then prioritization, then value suggestions.</p>
+<p>Onboarding went in waves. One pilot coordinator came first, then three more, then the rest of the team, so feedback from each wave changed what the next one received.</p>
+
+<h2>How it works</h2>
+<pre class="diagram" role="img" aria-label="Email passes through a pipeline with one LLM extraction step and becomes typed events. Those events join ERP changes, tracker changes and manual corrections in one ordered log. A deterministic fold turns the log into state, and two dashboards read the state.">factory email
+        |
+split parts, read attachments,
+resolve identities
+        |
+LLM extraction
+(the only model call)
+        |
+email events ---------+
+ERP changes ----------+
+tracker changes ------+
+manual corrections ---+
+                      |
+        one ordered event log
+                      |
+          deterministic fold
+                      |
+       state and urgency rules
+                      |
+  coordinator and manager boards</pre>
+<p>The extraction step is the only place a model is called. Everything after it is a deterministic fold over an append-only log, so the same log always produces the same board.</p>
+<p>A coordinator&rsquo;s correction is itself an event. Fixing a field writes a manual event that folds through the same reduction as an extracted one, so human and machine facts are reconciled by one mechanism and any value can show where it came from. Nothing is overwritten, which means the board can be rebuilt as it stood on any past date. The evaluation below depends on that.</p>
+<p>Business rules such as lead times and transit times are stored as data the rules read at run time, so a rule changes without a code change.</p>
+
+<h2>How it is measured</h2>
+<p>Every correction a coordinator makes is evidence that the pipeline missed something, and it arrives already labelled. I built the evaluation on those corrections.</p>
+<p>A window holds the board state at two points a week apart, plus every input that arrived between them. The evaluation replays from the first state down two tracks. One is what the pipeline predicts from the inputs alone. The other is what the coordinators actually recorded. Both are compared cell by cell, and only changed cells are scored, with precision and recall reported separately.</p>
+<p>Every window is kept, and after any pipeline change every window is scored again. That library is the regression suite, so a change that improves this week and breaks last month shows up in the scores. It grows by a week every week the team works.</p>
+
+<h2>Results</h2>
+<div class="table-scroll">
+<table class="ledger">
+  <caption>What each figure counts and how it was obtained</caption>
+  <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">How it was measured</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">76% recall</th><td data-label="Counts">Cells coordinators changed in a week where the system showed their final value: 659 of about 870.</td><td data-label="Measured">One week of production mail, 1,846 messages from four coordinators, replayed on a test environment.</td></tr>
+    <tr><th scope="row">93% accepted</th><td data-label="Counts">Suggestions accepted as shown: 262 of the 281 the pilot coordinator answered.</td><td data-label="Measured">The live board.</td></tr>
+    <tr><th scope="row">~5,000 updates</th><td data-label="Counts">Status updates coordinators had logged on the board by late October 2026.</td><td data-label="Measured">The event log.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Recall comes from one week of mail. Acceptance covers answered suggestions from one pilot coordinator, and suggestions nobody answered are left out of it. The targets were 70 to 80% for recall and 80% for acceptance.</p>
+
+<h2>What I carry into the next engagement</h2>
+<ul>
+  <li>Put the thinnest useful version in front of users first. Daily use produces the dataset.</li>
+  <li>Choose the main metric and the evaluation that measures it before building AI features on top.</li>
+  <li>Profile every data source when it is connected: row counts against the system of record, which source owns which field, and how often it refreshes.</li>
+  <li>Words matter in the first conversation. Coordinators heard &ldquo;assistant&rdquo; more readily than &ldquo;automation&rdquo; or &ldquo;agent&rdquo;, because the first thing they ask is whether they are being replaced.</li>
+  <li>Clients want a copy of their production data on their own infrastructure. Plan the export in the first week.</li>
+</ul>
+
+        </article>
+      </div>
+      <nav class="next" aria-label="More case studies">
+        <a href="../#work">All selected work</a>
+        <a href="clockout-matching-and-moderation.html">Next: matching and moderation at Clockout</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>Nikita Lokhmachev</span>
+      <span><a href="mailto:lokhmachevnikita@gmail.com">lokhmachevnikita@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

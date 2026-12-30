@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Matching and moderation for a networking app with 4,500+ communities | Nikita Lokhmachev</title>
+  <meta name="description" content="What I built as a fractional AI engineer at Clockout: two-tier matching, auto-moderation, voice onboarding and a sign-up approval gate, with what is public and what comes from client analytics.">
+  <meta name="author" content="Nikita Lokhmachev">
+  <link rel="canonical" href="https://nikitalokhmachev-ai.github.io/case-studies/clockout-matching-and-moderation.html">
+  <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nikita Lokhmachev">
+  <meta property="og:title" content="Matching and moderation for a networking app with 4,500+ communities">
+  <meta property="og:description" content="What I built as a fractional AI engineer at Clockout: two-tier matching, auto-moderation, voice onboarding and a sign-up approval gate, with what is public and what comes from client analytics.">
+  <meta property="og:url" content="https://nikitalokhmachev-ai.github.io/case-studies/clockout-matching-and-moderation.html">
+  <meta property="og:image" content="https://nikitalokhmachev-ai.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Matching and moderation for a networking app with 4,500+ communities","description":"What I built as a fractional AI engineer at Clockout: two-tier matching, auto-moderation, voice onboarding and a sign-up approval gate, with what is public and what comes from client analytics.","dateModified":"2026-12-30","author":{"@type":"Person","name":"Nikita Lokhmachev","url":"https://nikitalokhmachev-ai.github.io/"},"mainEntityOfPage":"https://nikitalokhmachev-ai.github.io/case-studies/clockout-matching-and-moderation.html"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="site-name" href="../">Nikita Lokhmachev</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../#work">Work</a>
+        <a href="../#open-source">Open source</a>
+        <a class="wide" href="../#earlier">Earlier</a>
+        <a class="wide" href="../#talks">Talks</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <header class="article-head">
+        <a class="back" href="../#work">Back to selected work</a>
+        <h1>Matching and moderation for a networking app with 4,500+ communities</h1>
+        <p class="lede">Clockout is a live consumer networking app. From September 2024 to January 2026, as a fractional consultant reporting to the CEO, I built the systems behind its two promises: AI introductions, and no spam.</p>
+      </header>
+      <div class="article">
+        <aside aria-label="Project facts">
+          <dl class="sheet">
+            <div><dt>Role</dt><dd>AI engineer, fractional consultant reporting to the CEO</dd></div>
+            <div><dt>Client</dt><dd><a href="https://apps.apple.com/us/app/clockout-network-socially/id1564725856">Clockout</a>, live on the App Store</dd></div>
+            <div><dt>When</dt><dd>September 2024 to January 2026</dd></div>
+            <div><dt>Stack</dt><dd>Python, embeddings and vector retrieval, image classifiers, LLM evaluation of profile text, sentiment analysis, speech recognition</dd></div>
+          </dl>
+        </aside>
+        <article class="body">
+
+<h2>What can be checked from outside</h2>
+<p>The app is live, the community count is Clockout&rsquo;s own public number, and the two promises these systems deliver are in the store listing. Anyone can check the scale without asking me. Which parts I built cannot be checked from outside, so this page says it plainly, and a reference is available.</p>
+
+<h2>Two-tier matching</h2>
+<p>The regular tier serves the general user base. The premium tier uses bidirectional matching, which means both people have to be a strong match for each other. One-sided affinity produces introductions only one party wants.</p>
+<p>I rebuilt the pipeline so match generation ran three times faster. The speedup came from reworking the pipeline, with the same hardware. It mattered because an introduction that takes too long to compute is one the user never sees.</p>
+
+<h2>Sentiment analysis and auto-moderation</h2>
+<p>I shipped real-time sentiment analysis with automatic moderation. The share of messages flagged as toxic fell 56%, and community retention rose 35% over the same window.</p>
+<p>Toxicity here is the share of messages the classifier flagged, before and after, so it carries whatever bias the classifier has. Retention is a cohort measure, and other changes shipped in that window too. I describe it as associated with the moderation work.</p>
+
+<h2>Voice onboarding</h2>
+<p>A voice agent replaced form-based sign-up with spoken questions that adapt to the answers. Its output fed a structured profile pipeline, which fed the matcher. New-user retention rose 55% against the earlier form-based flow.</p>
+
+<h2>The sign-up approval gate</h2>
+<p>This is the system behind the app&rsquo;s &ldquo;no spam, no endless scrolling&rdquo; promise. On profile photos it screens for inappropriate content, celebrity images used to spoof a profile, and synthetic or heavily manipulated images. On free-text fields such as the headline and job title, an LLM evaluator flags spam, low-effort, inconsistent and impersonating profiles.</p>
+<p>Most of the effort went into the rejection threshold, because the two mistakes cost differently. A spam profile that gets through can be removed later, and a real professional turned away at sign-up does not come back. I calibrated automatic rejection against a human-review queue and kept recalibrating, because people who want past a gate adapt to it.</p>
+
+<h2>Results</h2>
+<div class="table-scroll">
+<table class="ledger">
+  <caption>What each figure counts and where it comes from</caption>
+  <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">4,500+</th><td data-label="Counts">Communities on the live app.</td><td data-label="Source">Public. Clockout&rsquo;s App Store listing.</td></tr>
+    <tr><th scope="row">3&times; faster</th><td data-label="Counts">Match generation after the pipeline rework.</td><td data-label="Source">Client analytics.</td></tr>
+    <tr><th scope="row">56% lower</th><td data-label="Counts">Share of messages flagged as toxic, before and after moderation shipped.</td><td data-label="Source">Client analytics.</td></tr>
+    <tr><th scope="row">35% higher</th><td data-label="Counts">Community retention over the same window. Associated with the moderation work.</td><td data-label="Source">Client analytics, cohort measure.</td></tr>
+    <tr><th scope="row">55% higher</th><td data-label="Counts">New-user retention with voice onboarding against the form-based flow.</td><td data-label="Source">Client analytics, cohort comparison.</td></tr>
+  </tbody>
+</table>
+</div>
+
+        </article>
+      </div>
+      <nav class="next" aria-label="More case studies">
+        <a href="apparel-coordination-platform.html">Previous: the coordination platform</a>
+        <a href="converge-content-pipeline.html">Next: the content pipeline at Converge Labs</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>Nikita Lokhmachev</span>
+      <span><a href="mailto:lokhmachevnikita@gmail.com">lokhmachevnikita@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

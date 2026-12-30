@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A content pipeline that automated 70% of a manual editing workflow | Nikita Lokhmachev</title>
+  <meta name="description" content="How I automated the structural steps of video editing at Converge Labs, a consumer AI startup I cofounded, and what the 70% and 5x figures count.">
+  <meta name="author" content="Nikita Lokhmachev">
+  <link rel="canonical" href="https://nikitalokhmachev-ai.github.io/case-studies/converge-content-pipeline.html">
+  <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nikita Lokhmachev">
+  <meta property="og:title" content="A content pipeline that automated 70% of a manual editing workflow">
+  <meta property="og:description" content="How I automated the structural steps of video editing at Converge Labs, a consumer AI startup I cofounded, and what the 70% and 5x figures count.">
+  <meta property="og:url" content="https://nikitalokhmachev-ai.github.io/case-studies/converge-content-pipeline.html">
+  <meta property="og:image" content="https://nikitalokhmachev-ai.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"A content pipeline that automated 70% of a manual editing workflow","description":"How I automated the structural steps of video editing at Converge Labs, a consumer AI startup I cofounded, and what the 70% and 5x figures count.","dateModified":"2026-12-30","author":{"@type":"Person","name":"Nikita Lokhmachev","url":"https://nikitalokhmachev-ai.github.io/"},"mainEntityOfPage":"https://nikitalokhmachev-ai.github.io/case-studies/converge-content-pipeline.html"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="site-name" href="../">Nikita Lokhmachev</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../#work">Work</a>
+        <a href="../#open-source">Open source</a>
+        <a class="wide" href="../#earlier">Earlier</a>
+        <a class="wide" href="../#talks">Talks</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <header class="article-head">
+        <a class="back" href="../#work">Back to selected work</a>
+        <h1>A content pipeline that automated 70% of a manual editing workflow</h1>
+        <p class="lede">At Converge Labs, a consumer AI startup I cofounded, video editing set the ceiling on how much the product could publish. I automated the parts of editing that are structural.</p>
+      </header>
+      <div class="article">
+        <aside aria-label="Project facts">
+          <dl class="sheet">
+            <div><dt>Role</dt><dd>Head of AI, lead engineer and cofounder</dd></div>
+            <div><dt>Company</dt><dd>Converge Labs, a stealth-stage consumer AI startup</dd></div>
+            <div><dt>When</dt><dd>April 2024 to May 2025</dd></div>
+            <div><dt>Stack</dt><dd>Python, FastAPI, Docker, Replicate, RunwayML</dd></div>
+          </dl>
+        </aside>
+        <article class="body">
+
+<h2>The problem</h2>
+<p>The product needed video at a rate a human editor could not sustain. Editing was almost entirely manual, so the cost of producing one piece of content limited how much the product could publish.</p>
+<p>Generating a finished video end to end from a prompt was too unreliable in 2024 to put in front of users. So I asked which parts of an editing workflow could be automated safely, and most of the mechanical ones could.</p>
+
+<h2>What I built</h2>
+<p>I broke the editing workflow into its decisions and automated the structural ones. Music beat detection produced a timing grid, so transitions could be placed on the beat with nobody scrubbing a timeline. Scene generation and transition selection ran through Replicate and RunwayML. Assembly then composed the generated pieces against the grid.</p>
+<p>It worked because each step produced structure the system could check. A scene fits the timing grid and the scene list or it fails the check, so a bad output is visible. I used the same idea later at Greyhaven for agent workflows: lock the execution graph, and gate each release on a judge-model evaluation.</p>
+<p>I also led the engineering team from research through deployment and owned the product architecture as the founding technical lead.</p>
+
+<h2>Results</h2>
+<div class="table-scroll">
+<table class="ledger">
+  <caption>What each figure counts and how it was measured</caption>
+  <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">How it was measured</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">70% automated</th><td data-label="Counts">Share of editing steps the pipeline performed with no human.</td><td data-label="Measured">Counted step by step against the earlier manual workflow. Internal analytics.</td></tr>
+    <tr><th scope="row">5&times; faster</th><td data-label="Counts">Time to produce a comparable finished video.</td><td data-label="Measured">Wall-clock time, before and after. Internal analytics.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>This was a stealth-stage startup, so nobody outside can check these against a public dashboard. Both figures are measured, and both are workflow metrics. The 70% is a count of steps, and it says nothing about revenue.</p>
+
+        </article>
+      </div>
+      <nav class="next" aria-label="More case studies">
+        <a href="clockout-matching-and-moderation.html">Previous: matching and moderation at Clockout</a>
+        <a href="../#work">All selected work</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>Nikita Lokhmachev</span>
+      <span><a href="mailto:lokhmachevnikita@gmail.com">lokhmachevnikita@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
