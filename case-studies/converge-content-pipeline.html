@@ -45,41 +45,31 @@
       <header class="article-head">
         <a class="back" href="../#work">Back to selected work</a>
         <h1>A content pipeline that automated 70% of a manual editing workflow</h1>
-        <p class="lede">At Converge Labs, a consumer AI startup I cofounded, video editing set the ceiling on how much the product could publish. I automated the parts of editing that are structural.</p>
+        <p class="lede">This is a consumer AI startup that I cofounded. I was Head of AI and the lead engineer there.</p>
       </header>
       <div class="article">
         <aside aria-label="Project facts">
           <dl class="sheet">
             <div><dt>Role</dt><dd>Head of AI, lead engineer and cofounder</dd></div>
-            <div><dt>Company</dt><dd>Converge Labs, a stealth-stage consumer AI startup</dd></div>
+            <div><dt>Company</dt><dd>Converge Labs (stealth)</dd></div>
             <div><dt>When</dt><dd>April 2024 to May 2025</dd></div>
             <div><dt>Stack</dt><dd>Python, FastAPI, Docker, Replicate, RunwayML</dd></div>
           </dl>
         </aside>
         <article class="body">
-
-<h2>The problem</h2>
-<p>We needed video faster than a human editor could make it. Editing was almost entirely manual, so the cost of one piece of content capped how much we could publish.</p>
-<p>In 2024, generating a finished video from a prompt end to end was too unreliable to put in front of users. So I looked at which parts of the editing workflow we could automate safely, and that turned out to be most of the mechanical ones.</p>
-
-<h2>What I built</h2>
-<p>I broke the editing workflow into its decisions and automated the structural ones. Music beat detection produced a timing grid, so transitions could be placed on the beat with nobody scrubbing a timeline. Scene generation and transition selection ran through Replicate and RunwayML. Assembly then composed the generated pieces against the grid.</p>
-<p>It worked because each step produced structure the system could check. A scene either fits the timing grid and the scene list or it fails, so a bad output doesn&rsquo;t slip through unnoticed. I used the same idea later at Greyhaven for agent workflows, where I lock the execution graph and gate each release on a judge-model evaluation.</p>
-<p>I also led the engineering team from research through deployment and owned the product architecture as the founding technical lead.</p>
-
+<p>During my time at Converge Labs, I had to build a video editing pipeline for our consumer AI product that outperformed the manual editing workflow that we had at the time.</p>
+<p>As a result, I built a highly efficient pipeline based on music beat detection and embedded it into our product. Since the generated scenes had to fit the timing grid, we could check them automatically. First, I ran beat detection on the music to generate a timing grid. Second, I took the scene list and used Replicate and RunwayML to generate scenes and transitions for it. Third, I combined those generated pieces with the timing grid. Lastly, I compared the pipeline with the manual workflow, which showed a 5x improvement of the production time, with 70% of the editing steps done without a human.</p>
 <h2>Results</h2>
 <div class="table-scroll">
 <table class="ledger">
-  <caption>What each figure counts and how it was measured</caption>
   <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">How it was measured</th></tr></thead>
   <tbody>
-    <tr><th scope="row">70% automated</th><td data-label="Counts">Share of editing steps the pipeline performed with no human.</td><td data-label="Measured">Counted step by step against the earlier manual workflow. Internal analytics.</td></tr>
-    <tr><th scope="row">5&times; faster</th><td data-label="Counts">Time to produce a comparable finished video.</td><td data-label="Measured">Wall-clock time, before and after. Internal analytics.</td></tr>
+    <tr><th scope="row">70% automated</th><td data-label="Counts">Editing steps done by the pipeline with no human</td><td data-label="Measured">Counted step by step against the manual workflow, internal analytics</td></tr>
+    <tr><th scope="row">5&times; faster</th><td data-label="Counts">Time to produce a comparable finished video</td><td data-label="Measured">Wall-clock time before and after, internal analytics</td></tr>
   </tbody>
 </table>
 </div>
-<p>We were a stealth-stage startup, so there&rsquo;s no public dashboard to check these against. We measured both figures, and both are workflow metrics. The 70% counts steps and tells you nothing about revenue.</p>
-
+<p>Unfortunately, I can&rsquo;t share the code or the dashboard for this one. The data is confidential.</p>
         </article>
       </div>
       <nav class="next" aria-label="More case studies">

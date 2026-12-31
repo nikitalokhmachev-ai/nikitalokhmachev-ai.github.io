@@ -45,85 +45,35 @@
       <header class="article-head">
         <a class="back" href="../#work">Back to selected work</a>
         <h1>A coordination platform where every value traces to its source email</h1>
-        <p class="lede">An apparel sourcing business ran its production tracking in spreadsheets fed by factory email. I led the build of the board that replaced them, and of the evaluation that scores it against what the coordinators themselves record.</p>
+        <p class="lede">My team and I worked hard on this coordination platform for an apparel sourcing business using around ~1,800 production emails (along with the corrections of the coordinators) that the client had and built an LLM pipeline to predict the values on their board. This allows them to track the styles without retyping emails into Excel. Out of ~870 values that the coordinators changed in a week, our pipeline got 659 right!</p>
       </header>
       <div class="article">
         <aside aria-label="Project facts">
           <dl class="sheet">
             <div><dt>Role</dt><dd>Lead and forward-deployed engineer, leading two senior engineers</dd></div>
-            <div><dt>Client</dt><dd>An apparel sourcing business. Name withheld.</dd></div>
+            <div><dt>Client</dt><dd>An apparel sourcing business, name withheld</dd></div>
             <div><dt>When</dt><dd>2026, at Greyhaven</dd></div>
             <div><dt>Status</dt><dd>Live with the client&rsquo;s coordinators, managers and CEO</dd></div>
             <div><dt>Stack</dt><dd>Python, LLM extraction and drafting, event sourcing with a deterministic fold, Postgres, React and TypeScript</dd></div>
           </dl>
         </aside>
         <article class="body">
-
-<h2>The problem</h2>
-<p>Nine production coordinators each track 80 to 200 styles through samples, approvals and shipping at overseas factories. They did it by hand in Excel, working from hundreds of factory emails a day. When a delivery date slips and nobody sees it, the retailer charges the business for it.</p>
-<p>The client wanted one shared view of production that stayed current without anyone retyping email into a spreadsheet.</p>
-
-<h2>What I did before writing code</h2>
-<p>I mapped the workflow with the coordinators and turned it into gates. Each gate is a decision point with its own rule for on track, at risk and late. The specialist roles (trims, compliance and testing) got their own maps, because what blocks them and what they do next is different from a production coordinator&rsquo;s day.</p>
-<p>The mapping settled how the board treats a model&rsquo;s output. A person approves every value the system proposes, and every value on the board opens the exact email and attachment it came from. The client read human approval as a feature.</p>
-
-<h2>Manual first, then one AI feature at a time</h2>
-<p>The first release had no AI in it. It was a clean replacement for the Excel tracker that coordinators could pick up on day one, and it recorded every interaction. After that I added AI features one at a time, and I released each one only once there was usage data behind it. Email drafting came first, then prioritization, then value suggestions.</p>
-<p>We onboarded in waves: one pilot coordinator, then three more, then the rest of the team. What each wave told us changed what the next one got.</p>
-
+<p>In this project, we were given factory emails with attachments. Some emails didn’t say what others did. The goal of the pipeline is to associate values from the same style taken from different emails and assign them to the same row. Because of the data specifics (a wrong date costs the client money), we could not let the model write to the board directly and had to rely on a coordinator to accept or correct each value.</p>
+<p>Since me and my teammates wanted the coordinators to use it from day one, we decided to do the first release without any AI, which resulted in a simple tracker. The AI features were added later one by one.</p>
 <h2>How it works</h2>
-<pre class="diagram" role="img" aria-label="Email passes through a pipeline with one LLM extraction step and becomes typed events. Those events join ERP changes, tracker changes and manual corrections in one ordered log. A deterministic fold turns the log into state, and two dashboards read the state.">factory email
-        |
-split parts, read attachments,
-resolve identities
-        |
-LLM extraction
-(the only model call)
-        |
-email events ---------+
-ERP changes ----------+
-tracker changes ------+
-manual corrections ---+
-                      |
-        one ordered event log
-                      |
-          deterministic fold
-                      |
-       state and urgency rules
-                      |
-  coordinator and manager boards</pre>
-<p>The extraction step is the only place we call a model. Everything after it is a deterministic fold over an append-only log, so the same log gives you the same board.</p>
-<p>A coordinator&rsquo;s correction is an event too. Fixing a field writes a manual event that folds through the same reduction as an extracted one, so one mechanism reconciles what people said with what the model said, and any value can show where it came from. We never overwrite anything, so I can rebuild the board as it stood on any past date. The evaluation below depends on that.</p>
-<p>We store lead times, transit times and other business rules as data that the rules read at run time, so changing one doesn&rsquo;t take a code change.</p>
-
-<h2>How it is measured</h2>
-<p>Every correction a coordinator makes is evidence that the pipeline missed something, and it arrives already labelled. I built the evaluation on those corrections.</p>
-<p>A window holds the board state at two points a week apart, plus every input that arrived between them. The evaluation replays from the first state down two tracks: what the pipeline predicts from the inputs alone, and what the coordinators recorded. I compare the two cell by cell and score only the cells that changed, and I report precision and recall separately.</p>
-<p>I keep every window, and after any pipeline change I score all of them again. That library is the regression suite. If a change improves this week and breaks last month, the scores show it. The suite grows by a week for every week the team works.</p>
-
+<img class="diagram" src="apparel-pipeline.svg" width="306" height="450" alt="Email passes through a pipeline with one LLM extraction step and becomes typed events. Those events join ERP changes, tracker changes and manual corrections in one ordered log. A deterministic fold turns the log into state, and two dashboards read the state.">
 <h2>Results</h2>
 <div class="table-scroll">
 <table class="ledger">
-  <caption>What each figure counts and how it was obtained</caption>
   <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">How it was measured</th></tr></thead>
   <tbody>
-    <tr><th scope="row">76% recall</th><td data-label="Counts">Cells coordinators changed in a week where the system showed their final value: 659 of about 870.</td><td data-label="Measured">One week of production mail, 1,846 messages from four coordinators, replayed on a test environment.</td></tr>
-    <tr><th scope="row">93% accepted</th><td data-label="Counts">Suggestions accepted as shown: 262 of the 281 the pilot coordinator answered.</td><td data-label="Measured">The live board.</td></tr>
-    <tr><th scope="row">~5,000 updates</th><td data-label="Counts">Status updates coordinators had logged on the board by late October 2026.</td><td data-label="Measured">The event log.</td></tr>
+    <tr><th scope="row">76% recall</th><td data-label="Counts">Cells that coordinators changed in a week where the system showed their final value (659 of about 870)</td><td data-label="Measured">Replay of one week of production mail, 1,846 messages from four coordinators, on a test environment</td></tr>
+    <tr><th scope="row">93% accepted</th><td data-label="Counts">Suggestions accepted as shown (262 of the 281 that the pilot coordinator answered)</td><td data-label="Measured">Live board</td></tr>
+    <tr><th scope="row">~5,000 updates</th><td data-label="Counts">Status updates logged by coordinators by late October 2026</td><td data-label="Measured">Event log</td></tr>
   </tbody>
 </table>
 </div>
-<p>Recall comes from a single week of mail, so treat it as one sample. Acceptance only covers the suggestions the pilot coordinator answered. The ones nobody answered aren&rsquo;t in it. The targets were 70 to 80% for recall and 80% for acceptance.</p>
-
-<h2>What I carry into the next engagement</h2>
-<ul>
-  <li>Put the thinnest useful version in front of users first. You get the dataset from people using it every day.</li>
-  <li>Choose the main metric and the evaluation that measures it before building AI features on top.</li>
-  <li>Profile every data source when it is connected: row counts against the system of record, which source owns which field, and how often it refreshes.</li>
-  <li>Pick the words for the first conversation carefully. Coordinators took to &ldquo;assistant&rdquo; much more readily than &ldquo;automation&rdquo; or &ldquo;agent&rdquo;, because the first thing they want to know is whether they&rsquo;re being replaced.</li>
-  <li>Clients want a copy of their production data on their own infrastructure. Plan the export in the first week.</li>
-</ul>
-
+<p>Unfortunately, I can&rsquo;t share the code or the dataset for this one. The data is confidential.</p>
         </article>
       </div>
       <nav class="next" aria-label="More case studies">

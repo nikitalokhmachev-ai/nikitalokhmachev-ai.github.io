@@ -89,8 +89,8 @@
     <div class="wrap">
 
       <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">I&rsquo;m Nik. I put LLM systems into production inside other companies, and I measure them against what their own people record.</h1>
-        <p class="lede">I&rsquo;m a <strong>lead forward-deployed AI engineer at Greyhaven</strong>, working fully remote with client teams. Before this I was <strong>cofounder and Head of AI at Converge Labs</strong>, a consumer AI startup, and before that I trained computer-vision models that went to production.</p>
+        <h1 id="hero-title">I&rsquo;m Nik and I build LLM systems for client teams, then check whether they work on the client&rsquo;s own data.</h1>
+        <p class="lede">I&rsquo;m a <strong>lead forward-deployed AI engineer at Greyhaven</strong>. Before this I was <strong>cofounder and Head of AI at Converge Labs</strong>, and before that I trained computer vision models that went to production. I work fully remote.</p>
         <ul class="actions">
           <li><a class="btn primary" href="mailto:lokhmachevnikita@gmail.com">Email me</a></li>
           <li><a class="btn" href="Nikita-Lokhmachev-Resume.pdf">R&eacute;sum&eacute; (PDF)</a></li>
@@ -102,7 +102,6 @@
       <section class="section" id="work" aria-labelledby="work-title">
         <div class="section-label">
           <h2 id="work-title">Selected work</h2>
-          <p class="section-note">Each figure says what it counts and where it came from.</p>
         </div>
         <div class="section-body">
           <ol class="work">
@@ -110,13 +109,13 @@
             <li>
               <h3><a href="case-studies/apparel-coordination-platform.html">A coordination platform where every value traces to its source email</a></h3>
               <p class="meta"><strong>Lead forward-deployed engineer, Greyhaven</strong> <span>2026, for an apparel sourcing business</span></p>
-              <p class="what">Nine production coordinators tracked hundreds of styles by hand in Excel, from factory email. I led the build that replaced those spreadsheets with one shared board. An LLM pipeline reads the mail and proposes values. A coordinator accepts or corrects each one, and the board keeps every correction as an event, which also gives me a labelled example.</p>
+              <p class="what">During my work with an apparel sourcing business, I had to build a coordination platform for their nine production coordinators that replaced the Excel spreadsheets that they had at the time. As a result, I led the build of one shared board and embedded an LLM pipeline into it. First, we took the factory email and used the pipeline to generate proposed values for the board. Second, we let a coordinator accept or correct each of those values. Third, we combined those corrections with the original email as labelled examples. Lastly, I replayed one week of production mail (1,846 messages) through the pipeline, which showed that 76% of the values the coordinators changed were proposed correctly.</p>
               <div class="table-scroll"><table class="ledger">
                 <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">Source</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">76%</th><td data-label="Counts">Values coordinators changed in a week that the system had proposed correctly (659 of about 870).</td><td data-label="Source">Measured by replaying 1,846 production messages.</td></tr>
-                  <tr><th scope="row">93%</th><td data-label="Counts">Suggestions accepted, of the 281 the pilot coordinator answered.</td><td data-label="Source">Measured on the live board.</td></tr>
-                  <tr><th scope="row">~5,000</th><td data-label="Counts">Status updates coordinators logged on the board by late October 2026.</td><td data-label="Source">Measured from the event log.</td></tr>
+                  <tr><th scope="row">76%</th><td data-label="Counts">Values that coordinators changed in a week and the system proposed correctly (659 of about 870)</td><td data-label="Source">Replay of 1,846 production messages</td></tr>
+                  <tr><th scope="row">93%</th><td data-label="Counts">Accepted suggestions out of the 281 that the pilot coordinator answered</td><td data-label="Source">Live board</td></tr>
+                  <tr><th scope="row">~5,000</th><td data-label="Counts">Status updates logged by coordinators by late October 2026</td><td data-label="Source">Event log</td></tr>
                 </tbody>
               </table></div>
               <a class="more" href="case-studies/apparel-coordination-platform.html">Read the case study</a>
@@ -125,26 +124,26 @@
             <li>
               <h3>Agent-designed workflows that run as locked, version-pinned graphs</h3>
               <p class="meta"><strong>Designer and builder, Greyhaven</strong> <span>In internal production</span></p>
-              <p class="what">An agent designs a typed workflow graph against real data, which it reaches through Model Context Protocol servers. Once a person approves the graph, the engine won&rsquo;t run anything else. It calls a language model at run time only where the approved design says to. Each workflow has its own judge-model evaluation suite, pinned to a version, and a change doesn&rsquo;t ship until that suite passes.</p>
+              <p class="what">This is a platform for agent workflows that I designed and built at Greyhaven. In this project, an agent is given real data through Model Context Protocol servers and designs a typed workflow graph. The goal of the engine is to run only the graph that a person approved. Because of that, we could not let the language models be called anywhere and had to rely on the approved design to say where they run. Each workflow has its own judge-model evaluation suite pinned to a version, and every change has to pass it. It runs in internal production.</p>
             </li>
 
             <li>
               <h3>A quoting engine where no price comes from a language model</h3>
               <p class="meta"><strong>Lead engineer, Greyhaven</strong> <span>For a packaging manufacturer</span></p>
-              <p class="what">The model reads the request and drafts the reply, and that&rsquo;s all it does. A rules engine computes the low, mid and high price, and I can trace every figure to an anchor price, an index movement or a configuration value. When the system can&rsquo;t resolve a line, it says so and gives the reason. A backtest replays the engine against accepted purchase orders, and we save each field an analyst changes as one row of labelled data.</p>
+              <p class="what">In this project, we were given quote requests of a packaging manufacturer. The goal of the quoting task is to compute the low, mid and high price for each line. Because of the data specifics (every figure has to be traced to an anchor price, an index movement or a configuration value), we could not use a language model for the prices and had to rely on a rules engine. As our final solution, we used the language model only to read the request and to draft the reply. Unfortunately, I can&rsquo;t share the code or the prices for this one. The data is confidential.</p>
             </li>
 
             <li>
               <h3><a href="case-studies/clockout-matching-and-moderation.html">Matching and moderation for a networking app with 4,500+ communities</a></h3>
               <p class="meta"><strong>AI engineer, Clockout</strong> <span>Fractional consultant reporting to the CEO, Sep 2024 to Jan 2026</span></p>
-              <p class="what">I rebuilt the two-tier matching pipeline and shipped real-time sentiment analysis with auto-moderation. I also built a voice-onboarding agent and the sign-up approval gate, which I calibrated against a human-review queue while people were trying to get past it.</p>
+              <p class="what">For this client, I joined a live networking app as a fractional consultant and reported to the CEO. My main task was to build the AI systems behind the matching and the moderation. I rebuilt the two-tier matching pipeline, which resulted in 3x faster match generation. As our moderation solution, we used real-time sentiment analysis of the chat messages. I also built a voice chatbot for onboarding and the sign-up approval gate. Because people kept trying to get past the gate, I had to calibrate it against a human review queue.</p>
               <div class="table-scroll"><table class="ledger">
                 <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">Source</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">3&times; faster</th><td data-label="Counts">Match generation after the pipeline rework.</td><td data-label="Source">Client analytics.</td></tr>
-                  <tr><th scope="row">56% lower</th><td data-label="Counts">Share of messages flagged as toxic after auto-moderation shipped.</td><td data-label="Source">Client analytics.</td></tr>
-                  <tr><th scope="row">55% higher</th><td data-label="Counts">New-user retention with voice onboarding, against the form-based flow.</td><td data-label="Source">Client analytics, cohort comparison.</td></tr>
-                  <tr><th scope="row">4,500+</th><td data-label="Counts">Communities on the live app.</td><td data-label="Source">Public, on the App Store listing.</td></tr>
+                  <tr><th scope="row">3&times; faster</th><td data-label="Counts">Match generation after the pipeline rework</td><td data-label="Source">Client analytics</td></tr>
+                  <tr><th scope="row">56% lower</th><td data-label="Counts">Messages flagged as toxic after auto-moderation</td><td data-label="Source">Client analytics</td></tr>
+                  <tr><th scope="row">55% higher</th><td data-label="Counts">New-user retention with voice onboarding vs the form-based flow</td><td data-label="Source">Client analytics</td></tr>
+                  <tr><th scope="row">4,500+</th><td data-label="Counts">Communities on the live app</td><td data-label="Source">App Store listing</td></tr>
                 </tbody>
               </table></div>
               <a class="more" href="case-studies/clockout-matching-and-moderation.html">Read the case study</a>
@@ -153,12 +152,12 @@
             <li>
               <h3><a href="case-studies/converge-content-pipeline.html">A content pipeline that automated 70% of a manual editing workflow</a></h3>
               <p class="meta"><strong>Cofounder and Head of AI, Converge Labs</strong> <span>Lead engineer, Apr 2024 to May 2025</span></p>
-              <p class="what">Video editing was the bottleneck for our consumer AI product. I split the workflow into its decisions and automated the structural ones. Beat detection gave us a timing grid, models generated the scenes and transitions, and assembly ran against the grid, so the system could check what each step produced.</p>
+              <p class="what">We worked hard on this consumer AI startup that I cofounded, where I was Head of AI and the lead engineer. Our product needed a lot of video and the editing was manual, so I built a pipeline that used music beat detection (along with scenes and transitions generated with Replicate and RunwayML) and automated 70% of the editing process. This allows a comparable video to be produced 5x faster. Unfortunately, I can&rsquo;t share the code or the dashboard for this one. We were in stealth and the numbers come from our internal analytics.</p>
               <div class="table-scroll"><table class="ledger">
                 <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">Source</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">70%</th><td data-label="Counts">Editing steps performed with no human, counted against the manual workflow.</td><td data-label="Source">Internal analytics.</td></tr>
-                  <tr><th scope="row">5&times; faster</th><td data-label="Counts">Production of a comparable finished video, by wall-clock time.</td><td data-label="Source">Internal analytics.</td></tr>
+                  <tr><th scope="row">70%</th><td data-label="Counts">Editing steps done with no human, counted against the manual workflow</td><td data-label="Source">Internal analytics</td></tr>
+                  <tr><th scope="row">5&times; faster</th><td data-label="Counts">Production of a comparable finished video</td><td data-label="Source">Internal analytics</td></tr>
                 </tbody>
               </table></div>
               <a class="more" href="case-studies/converge-content-pipeline.html">Read the case study</a>
@@ -177,19 +176,19 @@
           <ul class="rows">
             <li>
               <div class="title"><a class="repo" href="https://github.com/GreyhavenHQ/greywall">GreyhavenHQ/greywall</a><span>, 323 stars, Go</span></div>
-              <p>A sandbox for AI coding agents. It needs no container and denies everything by default, using Landlock and seccomp on Linux and the built-in sandbox on macOS. I lead the product and contribute code, and I pushed to keep it separate from its network proxy.</p>
+              <p>My team built Greywall, a sandbox for AI coding agents; nothing gets network or filesystem access by default. You explicitly decide what a process can reach. Everything else is blocked. It needs no containers and uses Linux Landlock, seccomp and the macOS sandbox. I lead the product and contribute code.</p>
             </li>
             <li>
               <div class="title"><a class="repo" href="https://github.com/operating-function/packrat">operating-function/packrat</a><span>, 50 commits, TypeScript</span></div>
-              <p>A browser extension for web archiving. I was a core developer, and my work covered live archiving as you browse, in-archive search, magnet-link sharing, peer-to-peer archive loading over WebTorrent, and browser-local storage.</p>
+              <p>Packrat is an open-source Chrome extension for web archiving. I was a core developer and worked on live archiving as you browse, in-archive search, magnet-link sharing, WebTorrent archive loading and local storage in the browser.</p>
             </li>
             <li>
               <div class="title"><a class="repo" href="https://github.com/GreyhavenHQ/greyproxy">GreyhavenHQ/greyproxy</a><span>, 48 stars, Go</span></div>
-              <p>The SOCKS5 and DNS proxy that gives Greywall its network isolation, with about 4&nbsp;ms of overhead per request. I&rsquo;m the product lead.</p>
+              <p>Greywall works because greyproxy sits in the middle of all traffic between your agent and the outside world. It is a SOCKS5 and DNS proxy with about 4&nbsp;ms of overhead per request. I&rsquo;m the product lead.</p>
             </li>
             <li>
               <div class="title"><a class="repo" href="https://github.com/nikitalokhmachev-ai/radio-map-estimation-public">radio-map-estimation-public</a><span>, 13 stars, Python</span></div>
-              <p>Code for my IEEE PIMRC 2023 paper on radio-map estimation with dual-path autoencoders.</p>
+              <p>Code for my IEEE PIMRC 2023 paper. We propose the Dual Path Autoencoder to separate environmental and signal information and Skip Connection Autoencoders to increase information flow between encoder and decoder.</p>
             </li>
           </ul>
         </div>
@@ -198,7 +197,6 @@
       <section class="section" id="earlier" aria-labelledby="earlier-title">
         <div class="section-label">
           <h2 id="earlier-title">Earlier work</h2>
-          <p class="section-note">Computer vision and applied machine learning, 2020 to 2024.</p>
         </div>
         <div class="section-body">
           <ul class="rows dated">
@@ -206,28 +204,28 @@
               <div class="when">2023 to 2024</div>
               <div>
                 <div class="title">Craftwork (Y Combinator)<span>, computer vision and AI engineer</span></div>
-                <p>I built the pre-launch computer-vision stack the company used through the company&rsquo;s Y Combinator launch: Grounding DINO with Segment Anything for detection and segmentation from a text prompt, and an augmented-reality room-size estimator. I also put GPT-3.5 with retrieval and function calling into the sales workflow and tracked it in LangSmith.</p>
+                <p>Combined the Grounding DINO and Segment Anything methodologies to implement natural-language-based object detection and segmentation, used through the launch of the company as a YCombinator startup. Used Augmented Reality to implement room size estimation. Integrated GPT 3.5 along with RAG, prompt chaining, and function calling into the sales workflows, using LangChain and tracking metrics and human feedback via LangSmith.</p>
               </div>
             </li>
             <li>
               <div class="when">2022</div>
               <div>
                 <div class="title">Blue River Technology<span>, computer vision researcher</span></div>
-                <p>I trained a SegFormer crop and weed segmentation model that improved mAP by 6% over the tuned production model and was selected as the new state of the art. The company&rsquo;s own estimate ties that gain to $46M a year in herbicide savings across Iowa acreage. The mAP gain is measured. The dollar figure is the company&rsquo;s model, and the perception model is the part I built.</p>
+                <p>Conducted industrial AI research (paper reading, model selection, hyperparameter tuning, image augmentation) to generate an accurate weed/crop image segmentation model, using PyTorch and Kubeflow. Exceeded original production model performance by implementing a transformer model that has been selected as the company&rsquo;s new state-of-the-art production model (6% mAP improvement; the company estimates $46 million of herbicide savings in Iowa fields alone from it).</p>
               </div>
             </li>
             <li>
               <div class="when">2022 to 2023</div>
               <div>
                 <div class="title">University of North Texas<span>, graduate researcher</span></div>
-                <p>I published at IEEE PIMRC 2023 and trained a vision-transformer model that reconstructs images from brain-wave recordings.</p>
+                <p>Published the Radio Map Estimation with Deep Dual Path Autoencoders and Skip Connection Learning paper at IEEE PIMRC 2023. Trained a vision transformer model that reconstructs images from brain-wave recordings.</p>
               </div>
             </li>
             <li>
               <div class="when">2020 to 2021</div>
               <div>
                 <div class="title">Kryptonite<span>, machine learning specialist</span></div>
-                <p>I redesigned multi-camera person re-identification around camera geometry after uniform clothing defeated appearance embeddings. That took continuous GPU inference off each stream and avoided an estimated $1M in projected hardware. I also improved image retrieval by 4% with self-supervised training on a 50-million-image dataset.</p>
+                <p>Used OpenCV to develop a computer-vision-based algorithm for multi-camera person re-identification, boosting algorithm speed and thus avoiding an estimated $1 million of projected GPU costs. Because of the data specifics (all people in the dataset wear the same clothes), we could not use deep-learning-based approaches and had to rely on intrinsic and extrinsic camera parameters. Analyzed and employed self-supervised training approaches (such as SwAV and SimCLR) to build an image retrieval system and improve model performance by 4%, using a 50 million image dataset.</p>
               </div>
             </li>
           </ul>
@@ -242,15 +240,14 @@
           <ul class="rows">
             <li>
               <div class="title"><a href="https://www.youtube.com/watch?v=RCzJrMWFBZ4">Who Pressed Enter?</a><span>, AI CDMX, video</span></div>
-              <p>A talk about accountability in agentic systems and what changes when a person stops being the one who presses Enter.</p>
             </li>
             <li>
               <div class="title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7451083120159854592/">Who controls your agent&rsquo;s context?</a><span>, AI Safety M&eacute;xico, April 2026</span></div>
-              <p>A talk about data sovereignty for AI agents. I ask who owns the context an agent runs in, and argue that the security layer should be independent of the model vendor.</p>
+              <p>Talked about who controls the context your agent runs in, where your data goes, and why the security layer around your AI tools should be independent of the vendor selling you the model.</p>
             </li>
             <li>
               <div class="title"><a href="https://ieeexplore.ieee.org/document/10293748">Radio Map Estimation with Deep Dual Path Autoencoders and Skip Connection Learning</a><span>, IEEE PIMRC 2023</span></div>
-              <p>Peer-reviewed paper from my graduate research.</p>
+              <p>This work was part of the research activity I was involved in during my Master&rsquo;s.</p>
             </li>
             <li>
               <div class="title">Education and honors</div>
@@ -265,7 +262,7 @@
           <h2 id="contact-title">Contact</h2>
         </div>
         <div class="section-body">
-          <p class="contact-line">Email is the fastest way to reach me. I work fully remote.</p>
+          <p class="contact-line">Please email me, it&rsquo;s the fastest way to reach me. I work fully remote.</p>
           <ul class="contact-links">
             <li><a class="btn primary" href="mailto:lokhmachevnikita@gmail.com">lokhmachevnikita@gmail.com</a></li>
             <li><a class="btn" href="https://www.linkedin.com/in/nikitalokhmachev-ai">LinkedIn</a></li>
@@ -280,7 +277,6 @@
   <footer class="site-foot">
     <div class="wrap">
       <span>Nikita Lokhmachev</span>
-      <span>Updated December 2026</span>
     </div>
   </footer>
 </body>

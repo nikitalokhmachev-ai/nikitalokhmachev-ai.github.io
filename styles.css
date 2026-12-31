@@ -512,3 +512,14 @@ pre.diagram {
 
 .work .table-scroll { margin: 1.1rem 0 0; max-width: 46rem; }
 .work table.ledger { font-size: 0.9063rem; }
+
+img.diagram {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}

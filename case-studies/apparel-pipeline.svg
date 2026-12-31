@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 450" width="306" height="450" role="img">
+<style>text{font:14px ui-monospace,"SF Mono",Menlo,Consolas,monospace;fill:#14161a;white-space:pre}@media (prefers-color-scheme:dark){text{fill:#eceef1}}</style>
+<text x="18" y="30" xml:space="preserve">factory email</text>
+<text x="18" y="51" xml:space="preserve">        |</text>
+<text x="18" y="72" xml:space="preserve">split parts, read attachments,</text>
+<text x="18" y="93" xml:space="preserve">resolve identities</text>
+<text x="18" y="114" xml:space="preserve">        |</text>
+<text x="18" y="135" xml:space="preserve">LLM extraction</text>
+<text x="18" y="156" xml:space="preserve">(the only model call)</text>
+<text x="18" y="177" xml:space="preserve">        |</text>
+<text x="18" y="198" xml:space="preserve">email events ---------+</text>
+<text x="18" y="219" xml:space="preserve">ERP changes ----------+</text>
+<text x="18" y="240" xml:space="preserve">tracker changes ------+</text>
+<text x="18" y="261" xml:space="preserve">manual corrections ---+</text>
+<text x="18" y="282" xml:space="preserve">                      |</text>
+<text x="18" y="303" xml:space="preserve">        one ordered event log</text>
+<text x="18" y="324" xml:space="preserve">                      |</text>
+<text x="18" y="345" xml:space="preserve">          deterministic fold</text>
+<text x="18" y="366" xml:space="preserve">                      |</text>
+<text x="18" y="387" xml:space="preserve">       state and urgency rules</text>
+<text x="18" y="408" xml:space="preserve">                      |</text>
+<text x="18" y="429" xml:space="preserve">  coordinator and manager boards</text>
+</svg>
