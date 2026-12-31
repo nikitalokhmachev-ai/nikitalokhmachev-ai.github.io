@@ -282,9 +282,16 @@ a:focus-visible, summary:focus-visible {
 .work h3 a { text-decoration-color: transparent; }
 .work h3 a:hover { text-decoration-color: var(--accent); }
 .meta {
-  margin: 0.4rem 0 0;
-  font-size: 0.875rem;
-  color: var(--ink-faint);
+  margin: 0.55rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.meta strong {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 620;
+  color: var(--ink);
 }
 .work p.what {
   margin: 0.85rem 0 0;
