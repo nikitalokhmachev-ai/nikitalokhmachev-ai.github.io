@@ -59,12 +59,12 @@
         <article class="body">
 
 <h2>The problem</h2>
-<p>The product needed video at a rate a human editor could not sustain. Editing was almost entirely manual, so the cost of producing one piece of content limited how much the product could publish.</p>
-<p>Generating a finished video end to end from a prompt was too unreliable in 2024 to put in front of users. So I asked which parts of an editing workflow could be automated safely, and most of the mechanical ones could.</p>
+<p>We needed video faster than a human editor could make it. Editing was almost entirely manual, so the cost of one piece of content capped how much we could publish.</p>
+<p>In 2024, generating a finished video from a prompt end to end was too unreliable to put in front of users. So I looked at which parts of the editing workflow we could automate safely, and that turned out to be most of the mechanical ones.</p>
 
 <h2>What I built</h2>
 <p>I broke the editing workflow into its decisions and automated the structural ones. Music beat detection produced a timing grid, so transitions could be placed on the beat with nobody scrubbing a timeline. Scene generation and transition selection ran through Replicate and RunwayML. Assembly then composed the generated pieces against the grid.</p>
-<p>It worked because each step produced structure the system could check. A scene fits the timing grid and the scene list or it fails the check, so a bad output is visible. I used the same idea later at Greyhaven for agent workflows: lock the execution graph, and gate each release on a judge-model evaluation.</p>
+<p>It worked because each step produced structure the system could check. A scene either fits the timing grid and the scene list or it fails, so a bad output doesn&rsquo;t slip through unnoticed. I used the same idea later at Greyhaven for agent workflows, where I lock the execution graph and gate each release on a judge-model evaluation.</p>
 <p>I also led the engineering team from research through deployment and owned the product architecture as the founding technical lead.</p>
 
 <h2>Results</h2>
@@ -78,7 +78,7 @@
   </tbody>
 </table>
 </div>
-<p>This was a stealth-stage startup, so nobody outside can check these against a public dashboard. Both figures are measured, and both are workflow metrics. The 70% is a count of steps, and it says nothing about revenue.</p>
+<p>We were a stealth-stage startup, so there&rsquo;s no public dashboard to check these against. We measured both figures, and both are workflow metrics. The 70% counts steps and tells you nothing about revenue.</p>
 
         </article>
       </div>

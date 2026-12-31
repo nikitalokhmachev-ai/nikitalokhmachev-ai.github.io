@@ -110,7 +110,7 @@
             <li>
               <h3><a href="case-studies/apparel-coordination-platform.html">A coordination platform where every value traces to its source email</a></h3>
               <p class="meta"><strong>Lead forward-deployed engineer, Greyhaven</strong> <span>2026, for an apparel sourcing business</span></p>
-              <p class="what">Nine production coordinators tracked hundreds of styles by hand in Excel, from factory email. I led the build that replaced those spreadsheets with one shared board. An LLM pipeline reads the mail and proposes values, a coordinator accepts or corrects each one, and every correction is recorded as an event that doubles as a labelled example.</p>
+              <p class="what">Nine production coordinators tracked hundreds of styles by hand in Excel, from factory email. I led the build that replaced those spreadsheets with one shared board. An LLM pipeline reads the mail and proposes values. A coordinator accepts or corrects each one, and the board keeps every correction as an event, which also gives me a labelled example.</p>
               <div class="table-scroll"><table class="ledger">
                 <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">Source</th></tr></thead>
                 <tbody>
@@ -125,19 +125,19 @@
             <li>
               <h3>Agent-designed workflows that run as locked, version-pinned graphs</h3>
               <p class="meta"><strong>Designer and builder, Greyhaven</strong> <span>In internal production</span></p>
-              <p class="what">An agent designs a typed workflow graph against real data through Model Context Protocol servers. A person approves it, and the engine then runs only that graph. Language models are called at run time only where the approved design says so. Each workflow has its own judge-model evaluation suite, pinned to a version, that gates every change.</p>
+              <p class="what">An agent designs a typed workflow graph against real data, which it reaches through Model Context Protocol servers. Once a person approves the graph, the engine won&rsquo;t run anything else. It calls a language model at run time only where the approved design says to. Each workflow has its own judge-model evaluation suite, pinned to a version, and a change doesn&rsquo;t ship until that suite passes.</p>
             </li>
 
             <li>
               <h3>A quoting engine where no price comes from a language model</h3>
               <p class="meta"><strong>Lead engineer, Greyhaven</strong> <span>For a packaging manufacturer</span></p>
-              <p class="what">The model reads the request and drafts the reply. A rules engine computes the low, mid and high price, and every figure traces to an anchor price, an index movement, or a configuration value. A line the system cannot resolve is reported with a reason. A backtest replays the engine against accepted purchase orders, and each field an analyst changes is saved as one row of labelled data.</p>
+              <p class="what">The model reads the request and drafts the reply, and that&rsquo;s all it does. A rules engine computes the low, mid and high price, and I can trace every figure to an anchor price, an index movement or a configuration value. When the system can&rsquo;t resolve a line, it says so and gives the reason. A backtest replays the engine against accepted purchase orders, and we save each field an analyst changes as one row of labelled data.</p>
             </li>
 
             <li>
               <h3><a href="case-studies/clockout-matching-and-moderation.html">Matching and moderation for a networking app with 4,500+ communities</a></h3>
               <p class="meta"><strong>AI engineer, Clockout</strong> <span>Fractional consultant reporting to the CEO, Sep 2024 to Jan 2026</span></p>
-              <p class="what">I rebuilt the two-tier matching pipeline, shipped real-time sentiment analysis with auto-moderation, built a voice-onboarding agent, and built the sign-up approval gate, calibrated against a human-review queue under live adversarial traffic.</p>
+              <p class="what">I rebuilt the two-tier matching pipeline and shipped real-time sentiment analysis with auto-moderation. I also built a voice-onboarding agent and the sign-up approval gate, which I calibrated against a human-review queue while people were trying to get past it.</p>
               <div class="table-scroll"><table class="ledger">
                 <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">Source</th></tr></thead>
                 <tbody>
@@ -153,7 +153,7 @@
             <li>
               <h3><a href="case-studies/converge-content-pipeline.html">A content pipeline that automated 70% of a manual editing workflow</a></h3>
               <p class="meta"><strong>Cofounder and Head of AI, Converge Labs</strong> <span>Lead engineer, Apr 2024 to May 2025</span></p>
-              <p class="what">Video editing was the bottleneck for a consumer AI product. I split the workflow into its decisions and automated the structural ones: beat detection for a timing grid, generated scenes and transitions, and assembly against the grid, so every step produced something the system could check.</p>
+              <p class="what">Video editing was the bottleneck for our consumer AI product. I split the workflow into its decisions and automated the structural ones. Beat detection gave us a timing grid, models generated the scenes and transitions, and assembly ran against the grid, so the system could check what each step produced.</p>
               <div class="table-scroll"><table class="ledger">
                 <thead><tr><th scope="col">Result</th><th scope="col">What it counts</th><th scope="col">Source</th></tr></thead>
                 <tbody>
@@ -177,15 +177,15 @@
           <ul class="rows">
             <li>
               <div class="title"><a class="repo" href="https://github.com/GreyhavenHQ/greywall">GreyhavenHQ/greywall</a><span>, 323 stars, Go</span></div>
-              <p>A sandbox for AI coding agents that needs no container and denies by default, using Linux Landlock and seccomp and the macOS sandbox. I lead the product and contribute code, and I drove the decision to keep it separate from its network proxy.</p>
+              <p>A sandbox for AI coding agents. It needs no container and denies everything by default, using Landlock and seccomp on Linux and the built-in sandbox on macOS. I lead the product and contribute code, and I pushed to keep it separate from its network proxy.</p>
             </li>
             <li>
               <div class="title"><a class="repo" href="https://github.com/operating-function/packrat">operating-function/packrat</a><span>, 50 commits, TypeScript</span></div>
-              <p>A browser extension for web archiving. I was a core developer: live archiving as you browse, in-archive search, magnet-link sharing, peer-to-peer archive loading over WebTorrent, and browser-local storage.</p>
+              <p>A browser extension for web archiving. I was a core developer, and my work covered live archiving as you browse, in-archive search, magnet-link sharing, peer-to-peer archive loading over WebTorrent, and browser-local storage.</p>
             </li>
             <li>
               <div class="title"><a class="repo" href="https://github.com/GreyhavenHQ/greyproxy">GreyhavenHQ/greyproxy</a><span>, 48 stars, Go</span></div>
-              <p>The SOCKS5 and DNS proxy that gives Greywall its network isolation, with about 4&nbsp;ms of overhead per request. Product lead.</p>
+              <p>The SOCKS5 and DNS proxy that gives Greywall its network isolation, with about 4&nbsp;ms of overhead per request. I&rsquo;m the product lead.</p>
             </li>
             <li>
               <div class="title"><a class="repo" href="https://github.com/nikitalokhmachev-ai/radio-map-estimation-public">radio-map-estimation-public</a><span>, 13 stars, Python</span></div>
@@ -206,28 +206,28 @@
               <div class="when">2023 to 2024</div>
               <div>
                 <div class="title">Craftwork (Y Combinator)<span>, computer vision and AI engineer</span></div>
-                <p>Built the pre-launch computer-vision stack used through the company&rsquo;s Y Combinator launch: Grounding DINO with Segment Anything for detection and segmentation from a text prompt, and an augmented-reality room-size estimator. Put GPT-3.5 with retrieval and function calling into the sales workflow, tracked in LangSmith.</p>
+                <p>I built the pre-launch computer-vision stack the company used through the company&rsquo;s Y Combinator launch: Grounding DINO with Segment Anything for detection and segmentation from a text prompt, and an augmented-reality room-size estimator. I also put GPT-3.5 with retrieval and function calling into the sales workflow and tracked it in LangSmith.</p>
               </div>
             </li>
             <li>
               <div class="when">2022</div>
               <div>
                 <div class="title">Blue River Technology<span>, computer vision researcher</span></div>
-                <p>Trained a SegFormer crop and weed segmentation model that improved mAP by 6% over the tuned production model and was selected as the new state of the art. The company&rsquo;s own estimate ties that gain to $46M a year in herbicide savings across Iowa acreage. The mAP is measured; the dollar figure is modelled, and the perception model is the part I built.</p>
+                <p>I trained a SegFormer crop and weed segmentation model that improved mAP by 6% over the tuned production model and was selected as the new state of the art. The company&rsquo;s own estimate ties that gain to $46M a year in herbicide savings across Iowa acreage. The mAP gain is measured. The dollar figure is the company&rsquo;s model, and the perception model is the part I built.</p>
               </div>
             </li>
             <li>
               <div class="when">2022 to 2023</div>
               <div>
                 <div class="title">University of North Texas<span>, graduate researcher</span></div>
-                <p>Published at IEEE PIMRC 2023 and trained a vision-transformer model that reconstructs images from brain-wave recordings.</p>
+                <p>I published at IEEE PIMRC 2023 and trained a vision-transformer model that reconstructs images from brain-wave recordings.</p>
               </div>
             </li>
             <li>
               <div class="when">2020 to 2021</div>
               <div>
                 <div class="title">Kryptonite<span>, machine learning specialist</span></div>
-                <p>Redesigned multi-camera person re-identification around camera geometry after uniform clothing defeated appearance embeddings. That removed continuous GPU inference from each stream and avoided an estimated $1M in projected hardware. Also improved image retrieval by 4% with self-supervised training on a 50-million-image dataset.</p>
+                <p>I redesigned multi-camera person re-identification around camera geometry after uniform clothing defeated appearance embeddings. That took continuous GPU inference off each stream and avoided an estimated $1M in projected hardware. I also improved image retrieval by 4% with self-supervised training on a 50-million-image dataset.</p>
               </div>
             </li>
           </ul>
@@ -242,11 +242,11 @@
           <ul class="rows">
             <li>
               <div class="title"><a href="https://www.youtube.com/watch?v=RCzJrMWFBZ4">Who Pressed Enter?</a><span>, AI CDMX, video</span></div>
-              <p>On accountability in agentic systems, and what changes when a person stops being the one who presses Enter.</p>
+              <p>A talk about accountability in agentic systems and what changes when a person stops being the one who presses Enter.</p>
             </li>
             <li>
               <div class="title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7451083120159854592/">Who controls your agent&rsquo;s context?</a><span>, AI Safety M&eacute;xico, April 2026</span></div>
-              <p>On data sovereignty for AI agents: who owns the context an agent runs in, and why the security layer should be independent of the model vendor.</p>
+              <p>A talk about data sovereignty for AI agents. I ask who owns the context an agent runs in, and argue that the security layer should be independent of the model vendor.</p>
             </li>
             <li>
               <div class="title"><a href="https://ieeexplore.ieee.org/document/10293748">Radio Map Estimation with Deep Dual Path Autoencoders and Skip Connection Learning</a><span>, IEEE PIMRC 2023</span></div>

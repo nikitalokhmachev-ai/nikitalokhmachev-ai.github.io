@@ -65,11 +65,11 @@
 
 <h2>What I did before writing code</h2>
 <p>I mapped the workflow with the coordinators and turned it into gates. Each gate is a decision point with its own rule for on track, at risk and late. The specialist roles (trims, compliance and testing) got their own maps, because what blocks them and what they do next is different from a production coordinator&rsquo;s day.</p>
-<p>Two decisions came out of that mapping. A person approves every value the system proposes, and every value on the board opens the exact email and attachment it came from. The client read human approval as a feature.</p>
+<p>The mapping settled how the board treats a model&rsquo;s output. A person approves every value the system proposes, and every value on the board opens the exact email and attachment it came from. The client read human approval as a feature.</p>
 
 <h2>Manual first, then one AI feature at a time</h2>
-<p>The first release had no AI in it. It was a clean replacement for the Excel tracker that coordinators could adopt on day one, and it recorded every interaction. I then added AI features one at a time, each released once there was usage data behind it: email drafting, then prioritization, then value suggestions.</p>
-<p>Onboarding went in waves. One pilot coordinator came first, then three more, then the rest of the team, so feedback from each wave changed what the next one received.</p>
+<p>The first release had no AI in it. It was a clean replacement for the Excel tracker that coordinators could pick up on day one, and it recorded every interaction. After that I added AI features one at a time, and I released each one only once there was usage data behind it. Email drafting came first, then prioritization, then value suggestions.</p>
+<p>We onboarded in waves: one pilot coordinator, then three more, then the rest of the team. What each wave told us changed what the next one got.</p>
 
 <h2>How it works</h2>
 <pre class="diagram" role="img" aria-label="Email passes through a pipeline with one LLM extraction step and becomes typed events. Those events join ERP changes, tracker changes and manual corrections in one ordered log. A deterministic fold turns the log into state, and two dashboards read the state.">factory email
@@ -92,14 +92,14 @@ manual corrections ---+
        state and urgency rules
                       |
   coordinator and manager boards</pre>
-<p>The extraction step is the only place a model is called. Everything after it is a deterministic fold over an append-only log, so the same log always produces the same board.</p>
-<p>A coordinator&rsquo;s correction is itself an event. Fixing a field writes a manual event that folds through the same reduction as an extracted one, so human and machine facts are reconciled by one mechanism and any value can show where it came from. Nothing is overwritten, which means the board can be rebuilt as it stood on any past date. The evaluation below depends on that.</p>
-<p>Business rules such as lead times and transit times are stored as data the rules read at run time, so a rule changes without a code change.</p>
+<p>The extraction step is the only place we call a model. Everything after it is a deterministic fold over an append-only log, so the same log gives you the same board.</p>
+<p>A coordinator&rsquo;s correction is an event too. Fixing a field writes a manual event that folds through the same reduction as an extracted one, so one mechanism reconciles what people said with what the model said, and any value can show where it came from. We never overwrite anything, so I can rebuild the board as it stood on any past date. The evaluation below depends on that.</p>
+<p>We store lead times, transit times and other business rules as data that the rules read at run time, so changing one doesn&rsquo;t take a code change.</p>
 
 <h2>How it is measured</h2>
 <p>Every correction a coordinator makes is evidence that the pipeline missed something, and it arrives already labelled. I built the evaluation on those corrections.</p>
-<p>A window holds the board state at two points a week apart, plus every input that arrived between them. The evaluation replays from the first state down two tracks. One is what the pipeline predicts from the inputs alone. The other is what the coordinators actually recorded. Both are compared cell by cell, and only changed cells are scored, with precision and recall reported separately.</p>
-<p>Every window is kept, and after any pipeline change every window is scored again. That library is the regression suite, so a change that improves this week and breaks last month shows up in the scores. It grows by a week every week the team works.</p>
+<p>A window holds the board state at two points a week apart, plus every input that arrived between them. The evaluation replays from the first state down two tracks: what the pipeline predicts from the inputs alone, and what the coordinators recorded. I compare the two cell by cell and score only the cells that changed, and I report precision and recall separately.</p>
+<p>I keep every window, and after any pipeline change I score all of them again. That library is the regression suite. If a change improves this week and breaks last month, the scores show it. The suite grows by a week for every week the team works.</p>
 
 <h2>Results</h2>
 <div class="table-scroll">
@@ -113,14 +113,14 @@ manual corrections ---+
   </tbody>
 </table>
 </div>
-<p>Recall comes from one week of mail. Acceptance covers answered suggestions from one pilot coordinator, and suggestions nobody answered are left out of it. The targets were 70 to 80% for recall and 80% for acceptance.</p>
+<p>Recall comes from a single week of mail, so treat it as one sample. Acceptance only covers the suggestions the pilot coordinator answered. The ones nobody answered aren&rsquo;t in it. The targets were 70 to 80% for recall and 80% for acceptance.</p>
 
 <h2>What I carry into the next engagement</h2>
 <ul>
-  <li>Put the thinnest useful version in front of users first. Daily use produces the dataset.</li>
+  <li>Put the thinnest useful version in front of users first. You get the dataset from people using it every day.</li>
   <li>Choose the main metric and the evaluation that measures it before building AI features on top.</li>
   <li>Profile every data source when it is connected: row counts against the system of record, which source owns which field, and how often it refreshes.</li>
-  <li>Words matter in the first conversation. Coordinators heard &ldquo;assistant&rdquo; more readily than &ldquo;automation&rdquo; or &ldquo;agent&rdquo;, because the first thing they ask is whether they are being replaced.</li>
+  <li>Pick the words for the first conversation carefully. Coordinators took to &ldquo;assistant&rdquo; much more readily than &ldquo;automation&rdquo; or &ldquo;agent&rdquo;, because the first thing they want to know is whether they&rsquo;re being replaced.</li>
   <li>Clients want a copy of their production data on their own infrastructure. Plan the export in the first week.</li>
 </ul>
 

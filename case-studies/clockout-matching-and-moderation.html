@@ -45,7 +45,7 @@
       <header class="article-head">
         <a class="back" href="../#work">Back to selected work</a>
         <h1>Matching and moderation for a networking app with 4,500+ communities</h1>
-        <p class="lede">Clockout is a live consumer networking app. From September 2024 to January 2026, as a fractional consultant reporting to the CEO, I built the systems behind its two promises: AI introductions, and no spam.</p>
+        <p class="lede">Clockout is a live consumer networking app. From September 2024 to January 2026, as a fractional consultant reporting to the CEO, I built the systems behind the two things it promises users, AI introductions and no spam.</p>
       </header>
       <div class="article">
         <aside aria-label="Project facts">
@@ -59,22 +59,22 @@
         <article class="body">
 
 <h2>What can be checked from outside</h2>
-<p>The app is live, the community count is Clockout&rsquo;s own public number, and the two promises these systems deliver are in the store listing. Anyone can check the scale without asking me. Which parts I built cannot be checked from outside, so this page says it plainly, and a reference is available.</p>
+<p>The app is live, the community count is Clockout&rsquo;s own public number, and both promises are in the store listing, so you can check the scale without asking me. You can&rsquo;t check from outside which parts I built. I&rsquo;ve listed them here, and I can put you in touch with a reference.</p>
 
 <h2>Two-tier matching</h2>
-<p>The regular tier serves the general user base. The premium tier uses bidirectional matching, which means both people have to be a strong match for each other. One-sided affinity produces introductions only one party wants.</p>
-<p>I rebuilt the pipeline so match generation ran three times faster. The speedup came from reworking the pipeline, with the same hardware. It mattered because an introduction that takes too long to compute is one the user never sees.</p>
+<p>The regular tier serves the general user base. The premium tier uses bidirectional matching, which means both people have to be a strong match for each other. If only one side is a strong match, you get an introduction that only one person wants.</p>
+<p>I rebuilt the pipeline, and match generation ran three times faster on the same hardware. Speed matters here because a user doesn&rsquo;t wait around for an introduction that&rsquo;s still being computed.</p>
 
 <h2>Sentiment analysis and auto-moderation</h2>
 <p>I shipped real-time sentiment analysis with automatic moderation. The share of messages flagged as toxic fell 56%, and community retention rose 35% over the same window.</p>
-<p>Toxicity here is the share of messages the classifier flagged, before and after, so it carries whatever bias the classifier has. Retention is a cohort measure, and other changes shipped in that window too. I describe it as associated with the moderation work.</p>
+<p>Toxicity here is the share of messages the classifier flagged, before and after, so it carries whatever bias the classifier has. Retention is a cohort measure, and other changes shipped in that window too, so I only say it&rsquo;s associated with the moderation work.</p>
 
 <h2>Voice onboarding</h2>
 <p>A voice agent replaced form-based sign-up with spoken questions that adapt to the answers. Its output fed a structured profile pipeline, which fed the matcher. New-user retention rose 55% against the earlier form-based flow.</p>
 
 <h2>The sign-up approval gate</h2>
 <p>This is the system behind the app&rsquo;s &ldquo;no spam, no endless scrolling&rdquo; promise. On profile photos it screens for inappropriate content, celebrity images used to spoof a profile, and synthetic or heavily manipulated images. On free-text fields such as the headline and job title, an LLM evaluator flags spam, low-effort, inconsistent and impersonating profiles.</p>
-<p>Most of the effort went into the rejection threshold, because the two mistakes cost differently. A spam profile that gets through can be removed later, and a real professional turned away at sign-up does not come back. I calibrated automatic rejection against a human-review queue and kept recalibrating, because people who want past a gate adapt to it.</p>
+<p>I spent most of the effort on the rejection threshold, because the two mistakes don&rsquo;t cost the same. We can remove a spam profile that gets through. A real professional who gets turned away at sign-up doesn&rsquo;t come back. I calibrated automatic rejection against a human-review queue and kept recalibrating it, since the people trying to get past the gate kept changing what they sent.</p>
 
 <h2>Results</h2>
 <div class="table-scroll">
